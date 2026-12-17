@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mbulelo Bonani – Junior SOC Analyst Portfolio</title>
-<meta name="claude:search" content="Personal portfolio website for Mbulelo Bonani, a final-year BSc Computer Science student at Eduvos Midrand focused on defensive cybersecurity and SOC work. Shows TryHackMe pathways, a group university project (a medical practice management system with a patient portal and payment gateway), skills, academic marks and contact links, and a button to download his CV as a PDF. Light and dark themes, scroll reveal and a back-to-top button. Similar to a graduate CV site.">
+<meta name="claude:search" content="Personal portfolio website for Mbulelo Bonani, a final-year BSc Computer Science student at Eduvos Midrand focused on defensive cybersecurity and SOC work. Shows TryHackMe pathways, a group university project (a medical practice management system with a patient portal and payment gateway), a browser-based malware triage tool called MalDetect, skills, academic marks and contact links, and a button to download his CV as a PDF. Light and dark themes, scroll reveal and a back-to-top button. Similar to a graduate CV site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -62,6 +62,23 @@ nav a:hover{color:var(--accent)}
 .alert.esc .tag{color:var(--signal);border-color:var(--signal)}
 @keyframes in{to{opacity:1;transform:none}}
 
+/* get in touch morph menu */
+.getin{position:relative;width:11.5rem;height:3.5rem;z-index:20}
+.gbox{position:absolute;top:0;left:0;width:100%;max-height:3.5rem;overflow:hidden;background:var(--accent);border:2px solid var(--accent);border-radius:8px;transition:width .35s cubic-bezier(.2,.8,.2,1),max-height .4s cubic-bezier(.2,.8,.2,1),border-radius .35s ease,background-color .25s ease,box-shadow .35s ease}
+.gbox.open{width:17rem;max-width:calc(100vw - 2.5rem);max-height:20rem;background:var(--surface);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.28)}
+.gtrigger{width:100%;height:calc(3.5rem - 4px);display:flex;justify-content:space-between;align-items:center;padding:0 1.3rem;background:none;border:0;font:600 1.0625rem var(--body);color:var(--accent-ink);cursor:pointer;transition:color .25s}
+.gtrigger:focus-visible{outline-offset:-6px}
+.gbox.open .gtrigger{color:var(--accent)}
+.gtrigger span{transition:transform .35s ease}
+.gbox.open .gtrigger span{transform:rotate(180deg)}
+.gbox ul{list-style:none;margin:0;padding:.1rem .5rem .6rem;visibility:hidden;transition:visibility 0s .4s}
+.gbox.open ul{visibility:visible;transition:none}
+.gbox li{opacity:0;transform:translateY(-6px);transition:opacity .25s ease,transform .25s ease}
+.gbox.open li{opacity:1;transform:none}
+.gbox.open li:nth-child(1){transition-delay:.08s}.gbox.open li:nth-child(2){transition-delay:.13s}.gbox.open li:nth-child(3){transition-delay:.18s}.gbox.open li:nth-child(4){transition-delay:.23s}
+.gbox li a,.gbox li button{display:block;width:100%;text-align:left;padding:.65rem .8rem;border-radius:8px;color:var(--ink);background:none;border:0;font:500 1rem var(--body);text-decoration:none;cursor:pointer}
+.gbox li a:hover,.gbox li button:hover{background:var(--bg)}
+@media (prefers-reduced-motion:reduce){.gbox,.gbox li,.gtrigger,.gtrigger span{transition:none!important}}
 /* facts */
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:3rem}
 .facts div{background:var(--surface);padding:1.1rem 1.25rem}
@@ -136,7 +153,7 @@ footer{padding:0 0 3rem;color:var(--muted);font-size:.9rem}
   <header class="top">
     <a class="logo" href="#home">Mbulelo Bonani</a>
     <nav aria-label="Main">
-      <a href="#about">About</a><a href="#skills">Skills</a><a href="#training">Training</a><a href="#project">Project</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#training">Training</a><a href="#project">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
       <button class="theme" id="theme" type="button" aria-label="Switch colour theme">Theme</button>
     </nav>
   </header>
@@ -148,7 +165,7 @@ footer{padding:0 0 3rem;color:var(--muted);font-size:.9rem}
         <div class="role">Aspiring Junior SOC Analyst</div>
         <p>Final-year BSc Computer Science student at Eduvos Midrand, focused on defensive security: reading logs, triaging alerts and investigating phishing. I graduate in six months and I’m looking for a junior security role.</p>
         <div class="btns">
-          <a class="btn primary" href="#contact">Get in touch</a>
+          <div class="getin"><div class="gbox" id="gbox"><button class="gtrigger" type="button" aria-expanded="false" aria-controls="gmenu"><b>Get in touch</b><span aria-hidden="true">▾</span></button><ul id="gmenu"><li><a href="mailto:mbulelobonanijm@gmail.com">Email me</a></li><li><a href="https://linkedin.com/in/mbulelo-bonani-999347316" target="_blank" rel="noopener">Message on LinkedIn</a></li><li><a class="cv-dl" href="#" download="Mbulelo_Bonani_CV.pdf">Download my CV</a></li><li><button id="copy-email" type="button"><span>Copy email address</span></button></li></ul></div></div>
           <a class="btn ghost" href="#training">See my training</a>
           <a class="btn ghost cv-dl" href="#" download="Mbulelo_Bonani_CV.pdf">Download CV</a>
         </div>
@@ -209,9 +226,25 @@ footer{padding:0 0 3rem;color:var(--muted);font-size:.9rem}
 
     <section id="project">
       <div class="reveal">
-        <h2>Project</h2>
-        <p class="lede">Teamwork on a client brief: moving a medical practice from paper and phone calls to a digital system.</p>
+        <h2>Projects</h2>
+        <p class="lede">A security tool I built to practise malware analysis, and a group project for a medical practice.</p>
       </div>
+      <article class="card proj reveal" style="margin-bottom:1.25rem">
+        <h3>MalDetect: malware triage workbench</h3>
+        <div class="meta">Security tool · runs entirely in the browser</div>
+        <p>MalDetect is a static malware triage tool for security analysts. You drop in a suspicious file or paste a log, and it produces a triage report: what the file is, which indicators it contains, which attacker behaviours they suggest, and how risky it looks. Every score comes with written reasoning, so the analyst can see why the tool reached its verdict instead of trusting a bare number.</p>
+        <p><strong style="color:var(--ink)">What it does</strong></p>
+        <ul>
+          <li><strong>Hashes and entropy.</strong> Calculates file hashes to look up or share, and entropy, where unusually high values can point to packed or encrypted content.</li>
+          <li><strong>PE header analysis.</strong> Reads the structure of Windows executables and DLLs for signs of suspicious construction.</li>
+          <li><strong>IOC extraction.</strong> Pulls out indicators of compromise that an analyst can search for elsewhere in the environment.</li>
+          <li><strong>MITRE ATT&amp;CK mapping.</strong> Maps observed behaviour to ATT&amp;CK technique IDs so findings use the same language as threat reports.</li>
+          <li><strong>Risk score with reasoning.</strong> Documents how each score was reached, step by step.</li>
+          <li><strong>Flexible input.</strong> Accepts executables, DLLs, scripts, documents, .eml emails and archives (the first 8 MB of a file), or pasted logs. Built-in sample log and sample email buttons let anyone try it straight away.</li>
+        </ul>
+        <p><strong style="color:var(--ink)">Built with care for privacy and honesty.</strong> All analysis runs locally in the browser, so nothing is uploaded. The tool also says plainly what it cannot do: it uses heuristics, it cannot prove a file is safe, and findings should be confirmed in a sandbox or EDR before anyone acts on them.</p>
+        <a class="btn primary" href="https://mbublelo.github.io/MALDETECTER/" target="_blank" rel="noopener">Open MalDetect</a>
+      </article>
       <article class="card proj reveal">
         <h3>Dr MM Maloka Medical Practice Management System</h3>
         <div class="meta">Group project with Group 33 (Tribyte) · Module ITPJA3-B34, Eduvos · Module mark 74%</div>
@@ -305,6 +338,18 @@ document.documentElement.classList.add('js');
   toggle();
   btn.addEventListener('click', function(){
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  var gbox = document.getElementById('gbox'), gtr = gbox.querySelector('.gtrigger');
+  function setG(o){ gbox.classList.toggle('open', o); gtr.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  gtr.addEventListener('click', function(){ setG(!gbox.classList.contains('open')); });
+  document.addEventListener('click', function(e){ if (!gbox.contains(e.target)) setG(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && gbox.classList.contains('open')) { setG(false); gtr.focus(); } });
+  gbox.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setTimeout(function(){ setG(false); }, 150); }); });
+  var cp = document.getElementById('copy-email');
+  cp.addEventListener('click', function(){
+    var em = 'mbulelobonanijm@gmail.com', lab = cp.querySelector('span');
+    function done(m){ lab.textContent = m; setTimeout(function(){ lab.textContent = 'Copy email address'; }, 2200); }
+    try { navigator.clipboard.writeText(em).then(function(){ done('Copied!'); }, function(){ done(em); }); } catch (_) { done(em); }
   });
   var t = document.getElementById('theme'), root = document.documentElement;
   t.addEventListener('click', function(){
