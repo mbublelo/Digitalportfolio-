@@ -92,6 +92,11 @@ nav a:hover{color:var(--accent)}
 .refilt{animation:refilt .4s ease}
 @media (prefers-reduced-motion:reduce){.refilt{animation:none}.chip{transition:none}}
 .hero.solo{grid-template-columns:1fr}
+.rolemenu{width:16rem}
+.rolemenu .gbox.open{width:20rem;max-width:calc(100vw - 4rem);max-height:24rem}
+.gbox li button.active{background:var(--bg);font-weight:700}
+.gbox li button.active::after{content:" \2713";color:var(--accent)}
+.gbox.open li:nth-child(5){transition-delay:.28s}
 /* facts */
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:3rem}
 .facts div{background:var(--surface);padding:1.1rem 1.25rem}
@@ -201,13 +206,7 @@ footer{padding:0 0 3rem;color:var(--muted);font-size:.9rem}
 
     <div class="filter reveal" role="group" aria-labelledby="flabel">
       <div class="flabel" id="flabel">View my profile as</div>
-      <div class="chips">
-        <button class="chip active" type="button" data-role="all" aria-pressed="true">All</button>
-        <button class="chip" type="button" data-role="soc" aria-pressed="false">SOC Analyst</button>
-        <button class="chip" type="button" data-role="cyber" aria-pressed="false">Cyber Analyst</button>
-        <button class="chip" type="button" data-role="ai" aria-pressed="false">AI Engineer</button>
-        <button class="chip" type="button" data-role="audit" aria-pressed="false">IT Audit</button>
-      </div>
+      <div class="getin rolemenu"><div class="gbox" id="rbox"><button class="gtrigger" type="button" aria-expanded="false" aria-controls="rmenu" aria-label="Choose a role to view my profile as"><b id="rlabel">All</b><span aria-hidden="true">▾</span></button><ul id="rmenu"><li><button type="button" class="ropt active" data-role="all" aria-pressed="true">All</button></li><li><button type="button" class="ropt" data-role="soc" aria-pressed="false">SOC Analyst</button></li><li><button type="button" class="ropt" data-role="cyber" aria-pressed="false">Cyber Analyst</button></li><li><button type="button" class="ropt" data-role="ai" aria-pressed="false">AI Engineer</button></li><li><button type="button" class="ropt" data-role="audit" aria-pressed="false">IT Audit</button></li></ul></div></div>
       <p class="fit" id="fit" aria-live="polite"></p>
     </div>
 
@@ -428,7 +427,12 @@ document.documentElement.classList.add('js');
     queue.hidden = !showQ; heroEl.classList.toggle('solo', !showQ);
     document.title = t ? 'Mbulelo Bonani \u2013 ' + t.title + ' Portfolio' : baseTitle;
   }
-  var chips = document.querySelectorAll('.chip'), fit = document.getElementById('fit');
+  var rbox = document.getElementById('rbox'), rtr = rbox.querySelector('.gtrigger'), rlabel = document.getElementById('rlabel');
+  function setR(o){ rbox.classList.toggle('open', o); rtr.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  rtr.addEventListener('click', function(){ setR(!rbox.classList.contains('open')); });
+  document.addEventListener('click', function(e){ if (!rbox.contains(e.target)) setR(false); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && rbox.classList.contains('open')) { setR(false); rtr.focus(); } });
+  var chips = document.querySelectorAll('.ropt'), fit = document.getElementById('fit');
   function applyRole(r){
     chips.forEach(function(c){ var on = c.getAttribute('data-role') === r; c.classList.toggle('active', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     document.querySelectorAll('[data-roles]').forEach(function(el){
@@ -441,6 +445,8 @@ document.documentElement.classList.add('js');
       var any = Array.prototype.some.call(m.children, function(c){ return !c.hidden; });
       m.hidden = !any; if (m.previousElementSibling) m.previousElementSibling.hidden = !any;
     });
+    var act = document.querySelector('.ropt[data-role="' + r + '"]'); if (act) rlabel.textContent = act.textContent;
+    setR(false);
     applyText(r);
     var n = document.querySelectorAll('#training li:not([hidden])').length;
     trainLede.textContent = r === 'all' ? O.train : 'TryHackMe pathways relevant to this role (' + n + ' of 4 completed pathways).';
